@@ -16,15 +16,15 @@ Nio can work through the hosted gateway at `nioai.run`, or locally with your own
 
 ## How Nio compares
 
-We gave Nio, Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model
-the same five coding tasks, each scored by an independent browser check. In the
-latest run (November 12, 2026, 3 reps), Nio finished all 15 on the first turn
-for $1.90, against 14 of 15 for $9.58 with OpenCode + Gentle-AI. With every Nio
-role pinned to Claude Sonnet 4.6, the model Gentle-AI ran on, Nio finished 15
-of 15 for $4.07, 58% less, but took longer (42.2 against 38.3 minutes). Claude
-Code is the closest same-model rival: in a one-rep run on November 5–6, pinned
-Nio cost 24% less but took longer (14:12 against 10:51).
-[Full scoreboard and method](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html) ([summary](benchmarks/README.md)).
+We gave Nio, Claude Code, OpenCode with Gentle-AI, plain OpenCode and the plain
+model the same five coding tasks, each scored by an independent browser check.
+In the latest run (December 1, 2026, Nio v0.1.297, 3 reps), every agent
+finished all 15. Nio was the fastest and the cheapest: 25.2 minutes and $1.97,
+against 40.3 minutes and $5.70 for Claude Code and 35.4 minutes and $8.79 for
+OpenCode + Gentle-AI. With every Nio role pinned to Claude Sonnet 4.6, the
+model the others ran on, Nio still cost the least (41% below Gentle-AI, 10%
+below Claude Code) but took the longest (51.1 minutes).
+[Full scoreboard, the apps each agent built, and method](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html) ([summary](benchmarks/README.md)).
 
 For the full picture, with the promo video, see [Why Nio](why-nio.md) (also as a
 web page: [why-nio.html](https://luisman.github.io/Nio/why-nio.html)).

@@ -1,6 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nio Agent Scoreboard</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nio against Claude Code, OpenCode, OpenCode with Gentle-AI and the raw model on the same five coding tasks: tasks finished, time and cost.">
+<meta name="description" content="Nio against Claude Code, OpenCode with Gentle-AI, OpenCode and the raw model on the same five coding tasks: tasks finished, time, cost and the apps they built.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -123,110 +127,94 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   .bar i { animation: grow .7s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
   @keyframes grow { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
 }
-</style>
 
+/* App screenshots */
+.shots { display: grid; gap: 14px; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
 <main>
   <header class="hero">
-    <div class="eyebrow">Nio benchmark · November 2026</div>
-    <h1>Every task finished, on the first turn, for <em>a fifth</em> of the cost.</h1>
-    <p class="lede">Nio is an orchestrator: it runs the models you already use with project memory, a plan, build and review loop, and browser checks. We put it on five real coding tasks next to Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model, and scored every result with an independent browser check.</p>
+    <div class="eyebrow">Nio benchmark · December 2026</div>
+    <h1>All 15 tasks finished, <em>fastest and cheapest</em> of four coding agents.</h1>
+    <p class="lede">Nio is an orchestrator: it runs the models you already use with project memory, a plan, build and review loop, and browser checks. We put it on five real coding tasks next to Claude Code, OpenCode with Gentle-AI, plain OpenCode and the plain model, and scored every result with an independent browser check.</p>
     <div class="tiles">
-      <div class="tile"><span class="big num">15/15</span><span class="lbl">tasks finished by Nio, all on the first turn (latest run, 3 reps)</span></div>
-      <div class="tile"><span class="big num">$1.90</span><span class="lbl">Nio for all 15, against $9.58 for OpenCode + Gentle-AI</span></div>
-      <div class="tile"><span class="big num">58%</span><span class="lbl">lower cost than Gentle-AI with both on the same model, Claude Sonnet 4.6</span></div>
+      <div class="tile"><span class="big num">$1.97</span><span class="lbl">Nio for all 15 tasks, against $5.70 for Claude Code and $8.79 for OpenCode + Gentle-AI</span></div>
+      <div class="tile"><span class="big num">25 min</span><span class="lbl">Nio for all 15, against 35 min for Gentle-AI and 40 min for Claude Code</span></div>
+      <div class="tile"><span class="big num">15/15</span><span class="lbl">tasks finished by Nio, every one on the first turn (latest run, 3 reps)</span></div>
     </div>
-    <div class="foot"><span>5 tasks × 3 reps</span><span>same starting project for every agent</span><span>list-price cost from token counts</span></div>
+    <div class="foot"><span>Nio v0.1.297</span><span>5 tasks × 3 reps</span><span>same starting project for every agent</span><span>list-price cost from token counts</span></div>
   </header>
 
   <section>
-    <div class="eyebrow">Run 1 · November 12, 2026 · 3 reps</div>
-    <h2>Latest run: Nio against OpenCode + Gentle-AI</h2>
-    <p class="sub">The newest Nio (the code shipped as v0.1.288) against Gentle-AI 4.4.0 on OpenCode 1.19.5. The orange row pins every Nio role to Claude Sonnet 4.6, the same model Gentle-AI ran on, so you can compare the orchestration on its own.</p>
+    <div class="eyebrow">Run 1 · December 1, 2026 · 3 reps</div>
+    <h2>Latest run: Nio against Claude Code and OpenCode + Gentle-AI</h2>
+    <p class="sub">Nio v0.1.297 against Claude Code 2.1.316 and Gentle-AI 4.4.0 on OpenCode 1.19.5, all four agents in one run. Claude Code and Gentle-AI ran on Claude Sonnet 4.6. The orange row pins every Nio role to that same model, so you can compare the orchestration on its own.</p>
     <div class="board" role="table" aria-label="Run 1 results">
       <div class="legend-row" role="row"><span>Agent</span><span>Finished</span><span>Cost, all 15</span><span>Time, all 15</span></div>
       <div class="row hl" role="row">
         <div class="who"><span class="dot" style="background:var(--arm-nio)"></span><div><b>Nio as shipped</b><small>picks its own models per role</small></div></div>
         <div class="metric"><span class="mlabel">Finished</span><span class="val">15/15</span><div class="pips" data-pass="15" data-total="15"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$1.90</span><div class="bar"><i style="width:19.8%;background:var(--arm-nio)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">23.7 min</span><div class="bar"><i style="width:56.2%;background:var(--arm-nio)"></i></div></div>
+        <div class="metric"><span class="mlabel">Cost</span><span class="val">$1.97</span><div class="bar"><i style="width:22.4%;background:var(--arm-nio)"></i></div></div>
+        <div class="metric"><span class="mlabel">Time</span><span class="val">25.2 min</span><div class="bar"><i style="width:49.3%;background:var(--arm-nio)"></i></div></div>
       </div>
       <div class="row" role="row">
-        <div class="who"><span class="dot" style="background:var(--arm-pinned)"></span><div><b>Nio on Sonnet 4.6</b><small>every role pinned, same model as Gentle-AI</small></div></div>
+        <div class="who"><span class="dot" style="background:var(--arm-pinned)"></span><div><b>Nio on Sonnet 4.6</b><small>every role pinned, same model as the others</small></div></div>
         <div class="metric"><span class="mlabel">Finished</span><span class="val">15/15</span><div class="pips" data-pass="15" data-total="15"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$4.07</span><div class="bar"><i style="width:42.5%;background:var(--arm-pinned)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">42.2 min</span><div class="bar"><i style="width:100%;background:var(--arm-pinned)"></i></div></div>
+        <div class="metric"><span class="mlabel">Cost</span><span class="val">$5.15</span><div class="bar"><i style="width:58.6%;background:var(--arm-pinned)"></i></div></div>
+        <div class="metric"><span class="mlabel">Time</span><span class="val">51.1 min</span><div class="bar"><i style="width:100%;background:var(--arm-pinned)"></i></div></div>
       </div>
       <div class="row" role="row">
         <div class="who"><span class="dot" style="background:var(--arm-gentle)"></span><div><b>OpenCode + Gentle-AI</b><small>Gentle-AI 4.4.0 on Sonnet 4.6</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">14/15</span><div class="pips" data-pass="14" data-total="15"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$9.58</span><div class="bar"><i style="width:100%;background:var(--arm-gentle)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">38.3 min</span><div class="bar"><i style="width:90.8%;background:var(--arm-gentle)"></i></div></div>
-      </div>
-    </div>
-    <div class="callouts">
-      <div class="callout"><span class="big num">30/30</span><p>Nio sessions that passed on the first turn, as shipped and pinned. Gentle-AI passed 11 of 15 on the first turn.</p></div>
-      <div class="callout"><span class="big num">11×</span><p>less context sent by Nio as shipped: 1.6M prompt tokens against 18.0M for Gentle-AI.</p></div>
-      <div class="callout"><span class="big num">5 of 5</span><p>tasks where Nio as shipped was both the fastest and the cheapest agent in this run.</p></div>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Task, mean of 3</th><th>Nio</th><th>Nio on Sonnet 4.6</th><th>Gentle-AI</th></tr></thead>
-        <tbody>
-          <tr><td>Fix a broken site</td><td class="best">$0.35 · 219 s</td><td>$0.86 · 448 s</td><td>$0.99 · 235 s</td></tr>
-          <tr><td>Build an app from a spec</td><td class="best">$0.10 · 117 s</td><td>$0.18 · 133 s</td><td>$0.80 · 206 s <span style="color:var(--miss)">(2/3)</span></td></tr>
-          <tr><td>Memory, session 1</td><td class="best">$0.07 · 63 s</td><td>$0.11 · 97 s</td><td>$0.72 · 160 s</td></tr>
-          <tr><td>Memory, session 2</td><td class="best">$0.05 · 43 s</td><td>$0.10 · 57 s</td><td>$0.39 · 83 s</td></tr>
-          <tr><td>Fix a failing test suite</td><td class="best">$0.05 · 32 s</td><td>$0.11 · 108 s</td><td>$0.29 · 82 s</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">Run 2 · November 5–6, 2026 · 1 rep</div>
-    <h2>Five agents side by side, including Claude Code</h2>
-    <p class="sub">One pass of all five tasks per agent. Claude Code 2.1.316, OpenCode and Gentle-AI all ran on Claude Sonnet 4.6. The pinned Nio row is the final run of November 6 on the code released as v0.1.277.</p>
-    <div class="board" role="table" aria-label="Run 2 results">
-      <div class="legend-row" role="row"><span>Agent</span><span>Finished</span><span>Cost, all 5</span><span>Time, all 5</span></div>
-      <div class="row hl" role="row">
-        <div class="who"><span class="dot" style="background:var(--arm-nio)"></span><div><b>Nio as shipped</b><small>picks its own models per role</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">5/5</span><div class="pips" data-pass="5" data-total="5"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$0.80</span><div class="bar"><i style="width:27.1%;background:var(--arm-nio)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">9:21</span><div class="bar"><i style="width:64.2%;background:var(--arm-nio)"></i></div></div>
-      </div>
-      <div class="row" role="row">
-        <div class="who"><span class="dot" style="background:var(--arm-pinned)"></span><div><b>Nio on Sonnet 4.6</b><small>every role pinned</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">5/5</span><div class="pips" data-pass="5" data-total="5"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$1.21</span><div class="bar"><i style="width:41%;background:var(--arm-pinned)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">14:12</span><div class="bar"><i style="width:97.6%;background:var(--arm-pinned)"></i></div></div>
+        <div class="metric"><span class="mlabel">Finished</span><span class="val">15/15</span><div class="pips" data-pass="15" data-total="15"></div></div>
+        <div class="metric"><span class="mlabel">Cost</span><span class="val">$8.79</span><div class="bar"><i style="width:100%;background:var(--arm-gentle)"></i></div></div>
+        <div class="metric"><span class="mlabel">Time</span><span class="val">35.4 min</span><div class="bar"><i style="width:69.3%;background:var(--arm-gentle)"></i></div></div>
       </div>
       <div class="row" role="row">
         <div class="who"><span class="dot" style="background:var(--arm-cc)"></span><div><b>Claude Code</b><small>2.1.316 on Sonnet 4.6</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">5/5</span><div class="pips" data-pass="5" data-total="5"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$1.59</span><div class="bar"><i style="width:53.9%;background:var(--arm-cc)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">10:51</span><div class="bar"><i style="width:74.6%;background:var(--arm-cc)"></i></div></div>
-      </div>
-      <div class="row" role="row">
-        <div class="who"><span class="dot" style="background:var(--arm-oc)"></span><div><b>OpenCode</b><small>on Sonnet 4.6</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">4/5</span><div class="pips" data-pass="4" data-total="5"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$1.91</span><div class="bar"><i style="width:64.6%;background:var(--arm-oc)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">14:33</span><div class="bar"><i style="width:100%;background:var(--arm-oc)"></i></div></div>
-      </div>
-      <div class="row" role="row">
-        <div class="who"><span class="dot" style="background:var(--arm-gentle)"></span><div><b>OpenCode + Gentle-AI</b><small>on Sonnet 4.6</small></div></div>
-        <div class="metric"><span class="mlabel">Finished</span><span class="val">5/5</span><div class="pips" data-pass="5" data-total="5"></div></div>
-        <div class="metric"><span class="mlabel">Cost</span><span class="val">$2.95</span><div class="bar"><i style="width:100%;background:var(--arm-gentle)"></i></div></div>
-        <div class="metric"><span class="mlabel">Time</span><span class="val">11:55</span><div class="bar"><i style="width:81.9%;background:var(--arm-gentle)"></i></div></div>
+        <div class="metric"><span class="mlabel">Finished</span><span class="val">15/15</span><div class="pips" data-pass="15" data-total="15"></div></div>
+        <div class="metric"><span class="mlabel">Cost</span><span class="val">$5.70</span><div class="bar"><i style="width:64.8%;background:var(--arm-cc)"></i></div></div>
+        <div class="metric"><span class="mlabel">Time</span><span class="val">40.3 min</span><div class="bar"><i style="width:78.9%;background:var(--arm-cc)"></i></div></div>
       </div>
     </div>
-    <p class="note"><b>Claude Code is the strongest same-model rival.</b> On Sonnet 4.6, pinned Nio cost 24% less than Claude Code but took longer (14:12 against 10:51). This is one rep, so read it as a close race, not a margin.</p>
+    <div class="callouts">
+      <div class="callout"><span class="big num">59/60</span><p>sessions that passed on the first turn, across all four agents. Claude Code needed a second turn once, on the memory recall.</p></div>
+      <div class="callout"><span class="big num">10×</span><p>less context sent by Nio as shipped: 1.6M prompt tokens against 7.6M for Claude Code and 16.6M for Gentle-AI.</p></div>
+      <div class="callout"><span class="big num">4 of 5</span><p>tasks where Nio as shipped was the fastest agent. It was the cheapest on all 5; Claude Code built the app fastest.</p></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Task, mean of 3</th><th>Nio</th><th>Nio on Sonnet 4.6</th><th>Gentle-AI</th><th>Claude Code</th></tr></thead>
+        <tbody>
+          <tr><td>Fix a broken site</td><td class="best">$0.32 · 198 s</td><td>$0.99 · 501 s</td><td>$0.91 · 208 s</td><td>$0.66 · 287 s</td></tr>
+          <tr><td>Build an app from a spec</td><td>$0.15 · 153 s</td><td>$0.25 · 208 s</td><td>$0.62 · 152 s</td><td>$0.24 · 97 s ★</td></tr>
+          <tr><td>Memory, session 1</td><td class="best">$0.08 · 75 s</td><td>$0.17 · 117 s</td><td>$0.65 · 175 s</td><td>$0.46 · 138 s</td></tr>
+          <tr><td>Memory, session 2</td><td class="best">$0.05 · 41 s</td><td>$0.20 · 93 s</td><td>$0.43 · 85 s</td><td>$0.39 · 197 s</td></tr>
+          <tr><td>Fix a failing test suite</td><td class="best">$0.05 · 37 s</td><td>$0.11 · 102 s</td><td>$0.32 · 87 s</td><td>$0.15 · 86 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>On the same model, Nio costs less but isn't the fastest.</b> Pinned to Sonnet 4.6, Nio cost 41% less than Gentle-AI and 10% less than Claude Code, but took the longest (51.1 min), mostly on fixing the site (501 s on average). Green cells were both the fastest and the cheapest on that task; ★ marks the fastest when it wasn't also the cheapest.</p>
   </section>
 
   <section>
-    <div class="eyebrow">Run 3 · October 31, 2026 · 3 reps</div>
+    <div class="eyebrow">What they built</div>
+    <h2>The app from the spec, as each agent built it</h2>
+    <p class="sub">The build-app task gives every agent the same written spec for a Movie Watchlist. These are the scorer's own screenshots after the first turn, with two movies added and one marked watched. All 12 builds passed the 11 browser checks.</p>
+    <div class="shots">
+      <figure><img src="img/2026-12-01-apps-all-reps.png" alt="Desktop screenshots of the Movie Watchlist app built by each of the four agents, three reps each" loading="lazy" width="2284" height="1724"><figcaption>All 3 reps on desktop. Rows: Nio as shipped, Nio on Sonnet 4.6, OpenCode + Gentle-AI, Claude Code.</figcaption></figure>
+      <figure><img src="img/2026-12-01-apps-rep1.png" alt="Rep 1 of each agent's Movie Watchlist app on desktop and on a phone-sized screen" loading="lazy" width="1297" height="2700"><figcaption>Rep 1 on desktop and on a phone-sized screen.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Run 2 · October 31, 2026 · 3 reps</div>
     <h2>Against the plain model and plain OpenCode</h2>
     <p class="sub">The widest run: five agents, three reps each, on Nio v0.1.272. The raw row calls Claude Sonnet 4.6 directly with no agent around it; its time is the model's response time only, since it runs nothing.</p>
-    <div class="board" role="table" aria-label="Run 3 results">
+    <div class="board" role="table" aria-label="Run 2 results">
       <div class="legend-row" role="row"><span>Agent</span><span>Finished</span><span>Cost, all 15</span><span>Time, all 15</span></div>
       <div class="row hl" role="row">
         <div class="who"><span class="dot" style="background:var(--arm-nio)"></span><div><b>Nio as shipped</b><small>picks its own models per role</small></div></div>
@@ -267,14 +255,14 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <h2>Scoreboard by agent</h2>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Agent</th><th>Nov 12 (3 reps)</th><th>Nov 5–6 (1 rep)</th><th>Oct 31 (3 reps)</th></tr></thead>
+        <thead><tr><th>Agent</th><th>Dec 1 (3 reps)</th><th>Oct 31 (3 reps)</th></tr></thead>
         <tbody>
-          <tr><td><b>Nio as shipped</b></td><td class="best">15/15 · $1.90</td><td class="best">5/5 · $0.80</td><td class="best">15/15 · $2.51</td></tr>
-          <tr><td>Nio on Sonnet 4.6</td><td>15/15 · $4.07</td><td>5/5 · $1.21</td><td>15/15 · $7.28</td></tr>
-          <tr><td>Claude Code</td><td>not run</td><td>5/5 · $1.59</td><td>not run</td></tr>
-          <tr><td>OpenCode + Gentle-AI</td><td>14/15 · $9.58</td><td>5/5 · $2.95</td><td>14/15 · $9.19</td></tr>
-          <tr><td>OpenCode</td><td>not run</td><td>4/5 · $1.91</td><td>12/15 · $5.88</td></tr>
-          <tr><td>Raw model</td><td>not run</td><td>not run</td><td>9/15 · $2.57</td></tr>
+          <tr><td><b>Nio as shipped</b></td><td class="best">15/15 · $1.97 · 25.2 min</td><td class="best">15/15 · $2.51 · 24.7 min</td></tr>
+          <tr><td>Nio on Sonnet 4.6</td><td>15/15 · $5.15 · 51.1 min</td><td>15/15 · $7.28 · 67.9 min</td></tr>
+          <tr><td>Claude Code</td><td>15/15 · $5.70 · 40.3 min</td><td>not run</td></tr>
+          <tr><td>OpenCode + Gentle-AI</td><td>15/15 · $8.79 · 35.4 min</td><td>14/15 · $9.19 · 39.6 min</td></tr>
+          <tr><td>OpenCode</td><td>not run</td><td>12/15 · $5.88 · 84.8 min</td></tr>
+          <tr><td>Raw model</td><td>not run</td><td>9/15 · $2.57 · 23.3 min</td></tr>
         </tbody>
       </table>
     </div>
@@ -303,7 +291,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     </ul>
   </section>
 
-  <footer>Nio · nioai.run · Benchmarks run October 31 to November 12, 2026.</footer>
+  <footer>Nio · nioai.run · Benchmarks run October 31 to December 1, 2026.</footer>
 </main>
 
 <script>
@@ -317,3 +305,5 @@ document.querySelectorAll('.pips').forEach(function (el) {
   }
 });
 </script>
+</body>
+</html>

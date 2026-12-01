@@ -14,24 +14,25 @@ Most AI coding tools write code for you. Nio delivers **working** code: it build
 
 Nio isn't a model. It works *with* your model. We gave Nio, Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model the same five coding tasks, and an independent browser check scored every result. To compare the orchestration on its own, one Nio row runs every role on Claude Sonnet 4.6, the model every other agent used.
 
-### 1. It finishes the job, on the first turn
+### 1. It finishes the job, fastest and cheapest
 
-**Latest run (2026-11-12, 5 tasks × 3 reps)**
+**Latest run (2026-12-01, Nio v0.1.297, 5 tasks × 3 reps)**
 
 | Agent | Finished | Cost, all 15 | Time, all 15 |
 | --- | ---: | ---: | ---: |
-| Nio as shipped | **15/15** | **$1.90** | **23.7 min** |
-| Nio on Sonnet 4.6 | **15/15** | $4.07 | 42.2 min |
-| OpenCode + Gentle-AI on Sonnet 4.6 | 14/15 | $9.58 | 38.3 min |
+| Nio as shipped | **15/15** | **$1.97** | **25.2 min** |
+| Nio on Sonnet 4.6 | **15/15** | $5.15 | 51.1 min |
+| OpenCode + Gentle-AI on Sonnet 4.6 | **15/15** | $8.79 | 35.4 min |
+| Claude Code on Sonnet 4.6 | **15/15** | $5.70 | 40.3 min |
 
-All 30 Nio sessions passed on the first turn. In the widest run (October 31), Sonnet 4.6 called directly finished 9 of 15 and plain OpenCode 12 of 15; Nio finished all 15 at about the plain model's cost.
+All 30 Nio sessions passed on the first turn. Nio as shipped was the fastest on 4 of the 5 tasks and the cheapest on all 5. In the widest run (October 31), Sonnet 4.6 called directly finished 9 of 15 and plain OpenCode 12 of 15; Nio finished all 15 at about the plain model's cost.
 
 ### 2. The same model costs less through Nio
 
-- Against Gentle-AI on Sonnet 4.6: **58% lower cost** (November 12).
-- Against Claude Code on Sonnet 4.6: **24% lower cost**, but slower (one rep, November 5–6).
+- Against Gentle-AI on Sonnet 4.6: **41% lower cost**.
+- Against Claude Code on Sonnet 4.6: **10% lower cost**, but slower.
 
-[Full scoreboard and method](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html).
+[Full scoreboard, the apps each agent built, and method](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html).
 
 ### 3. Your project's memory costs nothing to recall
 
@@ -70,7 +71,7 @@ Measured on 2026-10-09 against generated projects:
 
 We'd rather you trust us than be surprised:
 
-- **On the same model, it isn't the fastest.** Pinned to Sonnet 4.6, Nio took 42.2 minutes for the 15 tasks against 38.3 for Gentle-AI, and 14:12 against 10:51 for Claude Code. Nio as shipped, with its own model per role, was the fastest in both runs.
+- **On the same model, it isn't the fastest.** Pinned to Sonnet 4.6, Nio took 51.1 minutes for the 15 tasks against 35.4 for Gentle-AI and 40.3 for Claude Code. Nio as shipped, with its own model per role, was the fastest.
 - **Very small edits** cost more through Nio than a single direct model call, because Nio also runs the tests and checks the result. A one-line change doesn't need that.
 - **Small models** gain little: in our earlier tests, GPT-5 mini scored about the same through Nio as called directly, at higher cost.
 - **Nio is slower than a single model reply**, because it actually runs your builds and tests. You're paying for a verified result, not for the first draft.
@@ -109,4 +110,4 @@ Then give it something real: a bug you've been putting off, or the app you've be
 
 ---
 
-<sub>How we measured: results and method are in the [benchmark scoreboard](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html). Costs are list-price estimates from each request's token counts. The fix-site and build-app checks are browser checks on the running app. Each run is a separate day and Nio version, so compare rows within a run.</sub>
+<sub>How we measured: results and method are in the [benchmark scoreboard](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html). Costs are list-price estimates from each request's token counts. The fix-site and build-app checks are browser checks on the running app. Each run is a separate day and Nio version, so compare rows within a run.</sub>

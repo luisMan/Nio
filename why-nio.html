@@ -75,23 +75,24 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <h2>The numbers: Nio against other coding agents</h2>
 <p>Nio isn't a model. It works <em>with</em> your model. We gave Nio, Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model the same five coding tasks, and an independent browser check scored every result. To compare the orchestration on its own, one Nio row runs every role on Claude Sonnet 4.6, the model every other agent used.</p>
 
-<h3>1. It finishes the job, on the first turn</h3>
-<p><strong>Latest run</strong> (2026-11-12, 5 tasks × 3 reps)</p>
+<h3>1. It finishes the job, fastest and cheapest</h3>
+<p><strong>Latest run</strong> (2026-12-01, Nio v0.1.297, 5 tasks × 3 reps)</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Agent</th><th class="num">Finished</th><th class="num">Cost, all 15</th><th class="num">Time, all 15</th></tr></thead>
 <tbody>
-<tr><td>Nio as shipped</td><td class="num"><strong>15/15</strong></td><td class="num"><strong>$1.90</strong></td><td class="num"><strong>23.7 min</strong></td></tr>
-<tr><td>Nio on Sonnet 4.6</td><td class="num"><strong>15/15</strong></td><td class="num">$4.07</td><td class="num">42.2 min</td></tr>
-<tr><td>OpenCode + Gentle-AI on Sonnet 4.6</td><td class="num">14/15</td><td class="num">$9.58</td><td class="num">38.3 min</td></tr>
+<tr><td>Nio as shipped</td><td class="num"><strong>15/15</strong></td><td class="num"><strong>$1.97</strong></td><td class="num"><strong>25.2 min</strong></td></tr>
+<tr><td>Nio on Sonnet 4.6</td><td class="num"><strong>15/15</strong></td><td class="num">$5.15</td><td class="num">51.1 min</td></tr>
+<tr><td>OpenCode + Gentle-AI on Sonnet 4.6</td><td class="num"><strong>15/15</strong></td><td class="num">$8.79</td><td class="num">35.4 min</td></tr>
+<tr><td>Claude Code on Sonnet 4.6</td><td class="num"><strong>15/15</strong></td><td class="num">$5.70</td><td class="num">40.3 min</td></tr>
 </tbody></table></div>
-<p>All 30 Nio sessions passed on the first turn. In the widest run (October 31), Sonnet 4.6 called directly finished 9 of 15 and plain OpenCode 12 of 15; Nio finished all 15 at about the plain model's cost.</p>
+<p>All 30 Nio sessions passed on the first turn. Nio as shipped was the fastest on 4 of the 5 tasks and the cheapest on all 5. In the widest run (October 31), Sonnet 4.6 called directly finished 9 of 15 and plain OpenCode 12 of 15; Nio finished all 15 at about the plain model's cost.</p>
 
 <h3>2. The same model costs less through Nio</h3>
 <ul>
-<li>Against Gentle-AI on Sonnet 4.6: <strong>58% lower cost</strong> (November 12).</li>
-<li>Against Claude Code on Sonnet 4.6: <strong>24% lower cost</strong>, but slower (one rep, November 5–6).</li>
+<li>Against Gentle-AI on Sonnet 4.6: <strong>41% lower cost</strong>.</li>
+<li>Against Claude Code on Sonnet 4.6: <strong>10% lower cost</strong>, but slower.</li>
 </ul>
-<p><a href="https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html">Full scoreboard and method</a>.</p>
+<p><a href="https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html">Full scoreboard, the apps each agent built, and method</a>.</p>
 
 <h3>3. Your project's memory costs nothing to recall</h3>
 <ul>
@@ -122,7 +123,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <h2>Where Nio is <em>not</em> the best choice (yet)</h2>
 <p>We'd rather you trust us than be surprised:</p>
 <ul>
-<li><strong>On the same model, it isn't the fastest.</strong> Pinned to Sonnet 4.6, Nio took 42.2 minutes for the 15 tasks against 38.3 for Gentle-AI, and 14:12 against 10:51 for Claude Code. Nio as shipped, with its own model per role, was the fastest in both runs.</li>
+<li><strong>On the same model, it isn't the fastest.</strong> Pinned to Sonnet 4.6, Nio took 51.1 minutes for the 15 tasks against 35.4 for Gentle-AI and 40.3 for Claude Code. Nio as shipped, with its own model per role, was the fastest.</li>
 <li><strong>Very small edits</strong> cost more through Nio than a single direct model call, because Nio also runs the tests and checks the result. A one-line change doesn't need that.</li>
 <li><strong>Small models</strong> gain little: in our earlier tests, GPT-5 mini scored about the same through Nio as called directly, at higher cost.</li>
 <li><strong>Nio is slower than a single model reply</strong>, because it actually runs your builds and tests. You're paying for a verified result, not for the first draft.</li>
@@ -151,7 +152,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td>Reel / Shorts, 9:16</td><td><a href="https://nioai.run/media/nio-promo-reel-9x16.webm">nio-promo-reel-9x16.webm</a></td></tr>
 </tbody></table></div>
 
-<footer>How we measured: results and method are in the <a href="https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html">benchmark scoreboard</a>. Costs are list-price estimates from each request's token counts. The fix-site and build-app checks are browser checks on the running app. Each run is a separate day and Nio version, so compare rows within a run.</footer>
+<footer>How we measured: results and method are in the <a href="https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html">benchmark scoreboard</a>. Costs are list-price estimates from each request's token counts. The fix-site and build-app checks are browser checks on the running app. Each run is a separate day and Nio version, so compare rows within a run.</footer>
 
 </main>
 </body>
