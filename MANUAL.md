@@ -131,7 +131,7 @@ For hosted users, the most important values are:
 ```env
 LOG_LEVEL=info
 
-# Nio account key - obtain from https://nioai.run/account
+# Nio account key - sign in at https://nioai.run, then CLI & API keys
 # Free, Pro, Team, and SSO users set this to route through the Nio gateway.
 # Leave empty only if using BYOK with local OPENAI_API_KEY or ANTHROPIC_API_KEY.
 NIO_API_KEY=
@@ -150,7 +150,7 @@ Full public client profile example:
 ```env
 LOG_LEVEL=info
 
-# Nio account key - obtain from https://nioai.run/account
+# Nio account key - sign in at https://nioai.run, then CLI & API keys
 # Free, Pro, Team, and SSO users set this to route through the Nio gateway.
 # Leave empty only if using BYOK with local OPENAI_API_KEY or ANTHROPIC_API_KEY.
 NIO_API_KEY=
