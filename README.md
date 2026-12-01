@@ -16,26 +16,15 @@ Nio can work through the hosted gateway at `nioai.run`, or locally with your own
 
 ## How Nio compares
 
-On October 5, 2026 we gave the same coding task to eight models, through Nio and
-as a direct call to the provider. Nio produced a complete app in 7 of 12 attempts;
-direct calls produced one in 1 of 12. Nio costs more per attempt and is slower,
-and on small models it showed no advantage.
-[Full results and method](benchmarks/2026-10-05-nio-vs-direct.md).
-
-On October 6, 2026, v0.1.210 raised the average score on four benchmark tasks
-from 70 to 81 over v0.1.209 and lowered Nio's API cost by 15%.
-[v0.1.210 vs v0.1.209](benchmarks/2026-10-06-v0.1.210-vs-v0.1.209.md).
-
-On October 15, 2026, v0.1.236 halved the cost per finished task, from $0.47 to
-$0.23, with every run still passing its checks, an independent review and the
-build. A direct model call is still cheaper for a small app built from scratch.
-[v0.1.236 cost per task](benchmarks/2026-10-15-v0.1.236-cost-per-task.md).
-
-On October 31, 2026, v0.1.272 finished all 15 runs of five tasks, against
-12 of 15 for OpenCode, 14 of 15 for OpenCode with Gentle-AI and 9 of 15 for a
-direct call. With both on Claude Sonnet 4.6, Nio finished as many tasks as
-Gentle-AI or more at 21–35% lower cost; Gentle-AI was faster on most tasks.
-[v0.1.272 vs other agents](benchmarks/2026-10-31-v0.1.272-nio-vs-agents.md).
+We gave Nio, Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model
+the same five coding tasks, each scored by an independent browser check. In the
+latest run (November 12, 2026, 3 reps), Nio finished all 15 on the first turn
+for $1.90, against 14 of 15 for $9.58 with OpenCode + Gentle-AI. With every Nio
+role pinned to Claude Sonnet 4.6, the model Gentle-AI ran on, Nio finished 15
+of 15 for $4.07, 58% less, but took longer (42.2 against 38.3 minutes). Claude
+Code is the closest same-model rival: in a one-rep run on November 5–6, pinned
+Nio cost 24% less but took longer (14:12 against 10:51).
+[Full scoreboard and method](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html) ([summary](benchmarks/README.md)).
 
 For the full picture, with the promo video, see [Why Nio](why-nio.md) (also as a
 web page: [why-nio.html](https://luisman.github.io/Nio/why-nio.html)).

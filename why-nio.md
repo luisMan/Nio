@@ -10,44 +10,28 @@ Most AI coding tools write code for you. Nio delivers **working** code: it build
 
 ---
 
-## The numbers: Nio + LLM vs direct LLM
+## The numbers: Nio against other coding agents
 
-Nio isn't a model. It works *with* your model, and every comparison below uses the same model both ways: once through Nio, once called directly.
+Nio isn't a model. It works *with* your model. We gave Nio, Claude Code, OpenCode, OpenCode with Gentle-AI and the plain model the same five coding tasks, and an independent browser check scored every result. To compare the orchestration on its own, one Nio row runs every role on Claude Sonnet 4.6, the model every other agent used.
 
-Every figure below comes from a benchmark we ran ourselves and can rerun. The caveats are listed with them.
+### 1. It finishes the job, on the first turn
 
-### 1. Nio + LLM finishes what a direct LLM leaves half-done
+**Latest run (2026-11-12, 5 tasks × 3 reps)**
 
-**Calculator app benchmark (2026-10-19, Nio v0.1.249, 8 models, 23 runs)**
+| Agent | Finished | Cost, all 15 | Time, all 15 |
+| --- | ---: | ---: | ---: |
+| Nio as shipped | **15/15** | **$1.90** | **23.7 min** |
+| Nio on Sonnet 4.6 | **15/15** | $4.07 | 42.2 min |
+| OpenCode + Gentle-AI on Sonnet 4.6 | 14/15 | $9.58 | 38.3 min |
 
-| | Nio + LLM | Direct LLM (same model) |
-| --- | ---: | ---: |
-| Complete, fully working apps | **8 of 12** | 1 of 11 |
-| Average score | **88** | 67 |
-| Cost per *complete* app | **$1.53** | $3.63 |
-| Sonnet 5.5, three runs | **100 / 100 / 100** | 76 / 76 / 0 |
+All 30 Nio sessions passed on the first turn. In the widest run (October 31), Sonnet 4.6 called directly finished 9 of 15 and plain OpenCode 12 of 15; Nio finished all 15 at about the plain model's cost.
 
-Nio + LLM spent more in total, but because it finished far more often, each working app cost **58% less**. It is the third run of this benchmark (October 5: 7 of 12 vs 1 of 12), and Sonnet 5.5 has scored 100 through Nio in all nine runs. [Results and method](benchmarks/2026-10-19-v0.1.249-nio-vs-direct.md).
+### 2. The same model costs less through Nio
 
-**Fix a broken site (2026-10-12, Claude Sonnet 4.6 on both sides)**
+- Against Gentle-AI on Sonnet 4.6: **58% lower cost** (November 12).
+- Against Claude Code on Sonnet 4.6: **24% lower cost**, but slower (one rep, November 5–6).
 
-| | Nio + Sonnet 4.6 | Direct Sonnet 4.6 |
-| --- | --- | --- |
-| Result | **8/8 checks on the first turn** | 5/8, then 0/8, then 7/8: never passed |
-| Cost | $0.64 | $0.66 |
-
-For about the same money, one side delivered a fixed site and the other didn't.
-
-### 2. It keeps getting cheaper
-
-We measure **cost per finished task**, because a cheap answer that doesn't work isn't cheap.
-
-| Release | Cost per finished task (same benchmark) |
-| --- | ---: |
-| v0.1.235 with the approval fixes | $0.47 |
-| v0.1.236 (2026-10-15) | **$0.23** |
-
-That is **half the cost** on the same tasks, with 6 of 6 finished, each after an independent review and a passing build. A new app now costs about **$0.11**. [Results and method](benchmarks/2026-10-15-v0.1.236-cost-per-task.md).
+[Full scoreboard and method](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html).
 
 ### 3. Your project's memory costs nothing to recall
 
@@ -84,12 +68,12 @@ Measured on 2026-10-09 against generated projects:
 
 ## Where Nio is *not* the best choice (yet)
 
-We'd rather you trust us than be surprised. Measured on Nio v0.1.237 (October 16, 2026), the v0.1.251 changes (October 20) and v0.1.252 (October 21), 3 runs of each task:
+We'd rather you trust us than be surprised:
 
-- **Very small edits** cost more through Nio than a single direct model call, because Nio also runs the tests and checks the result. In our v0.1.237 test, a one-line bug fix with Claude Sonnet 5.5 cost about **$0.11 through Nio vs $0.05 direct**; both fixed it every time. A one-line change doesn't need that.
-- **Small models** gain little: with the v0.1.251 changes, GPT-5 mini averages **98 through Nio and 98 called directly** on the calculator benchmark, so the same result for about twice the cost ($0.19 vs $0.09 per run). Claude Haiku 4.5 does gain: **96 through Nio vs 48 direct**.
-- **GPT-5.1** costs more through Nio: since v0.1.252 it averages **98 through Nio vs 91 called directly**, both with reasoning on, but at about **$1.79 vs $0.64 per run**. [October 21 results](benchmarks/2026-10-21-v0.1.252-gpt-5-1.md).
-- **Nio is slower than a single model reply**, because it actually runs your builds and tests: that one-line fix took about **30 s through Nio vs 6 s direct**. You're paying for a verified result, not for the first draft.
+- **On the same model, it isn't the fastest.** Pinned to Sonnet 4.6, Nio took 42.2 minutes for the 15 tasks against 38.3 for Gentle-AI, and 14:12 against 10:51 for Claude Code. Nio as shipped, with its own model per role, was the fastest in both runs.
+- **Very small edits** cost more through Nio than a single direct model call, because Nio also runs the tests and checks the result. A one-line change doesn't need that.
+- **Small models** gain little: in our earlier tests, GPT-5 mini scored about the same through Nio as called directly, at higher cost.
+- **Nio is slower than a single model reply**, because it actually runs your builds and tests. You're paying for a verified result, not for the first draft.
 
 Nio pays off on real work: fixing a broken site, building a feature end to end, coming back to a project the next day.
 
@@ -125,4 +109,4 @@ Then give it something real: a bug you've been putting off, or the app you've be
 
 ---
 
-<sub>How we measured: results and method for each benchmark are in [benchmarks/](benchmarks/). Costs are list-price estimates of model usage. The calculator rubric checks source patterns, and its direct baseline was one-shot with no tool loop. The fix-site and build-app checks are browser checks on the running app. Results vary from run to run; three runs of the same task can differ by about ±25% in cost.</sub>
+<sub>How we measured: results and method are in the [benchmark scoreboard](https://docs.nioai.run/benchmarks/2026-11-25-nio-vs-agents.html). Costs are list-price estimates from each request's token counts. The fix-site and build-app checks are browser checks on the running app. Each run is a separate day and Nio version, so compare rows within a run.</sub>
