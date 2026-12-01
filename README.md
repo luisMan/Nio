@@ -1,548 +1,98 @@
-# Nio Public User Manual
+<h1 align="center">Nio</h1>
 
-Nio is an AI operator for developers. It helps you understand projects, remember context, resume unfinished work, and safely assist with coding tasks.
+<p align="center">
+  <a href="https://github.com/luisMan/Nio/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/luisMan/Nio?style=flat-square&label=release"></a>
+  <a href="https://nioai.run"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue?style=flat-square"></a>
+  <a href="https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html"><img alt="Benchmark" src="https://img.shields.io/badge/benchmark-15%2F15%20%C2%B7%20%241.97-success?style=flat-square"></a>
+</p>
 
-[![Watch Nio build an app, then recall it the next day](https://nioai.run/media/nio-promo-poster.jpg)](https://luisman.github.io/Nio/why-nio.html)
+<h3 align="center">Working code, not just written code.</h3>
 
-**[Why Nio: watch the 70-second demo and see the benchmarks →](https://luisman.github.io/Nio/why-nio.html)**
+[![Watch Nio build an app, then pick it up again the next day](https://nioai.run/media/nio-promo-poster.jpg)](https://luisman.github.io/Nio/why-nio.html)
 
-Nio's workflow is:
+Nio is an AI coding agent for your terminal and VS Code. You say what you want. Nio builds it, runs it, checks it, fixes what fails, and remembers the project for next time. It works with the AI models you choose, through Nio's hosted plans or your own keys.
 
-```text
-analyze -> recall -> plan -> execute -> remember
-```
+**No unfinished work. No re-explaining. No surprise changes. No overpaying.**
 
-Nio can work through the hosted gateway at `nioai.run`, or locally with your own provider keys if your plan supports BYOK.
+## No unfinished work.
 
-## How Nio compares
+**Nio doesn't call a task done until it works.** It runs your project's own install, build and tests, opens pages in a real browser, and fixes what fails. A reviewer then checks the result against what you asked for.
 
-We gave Nio, Claude Code, OpenCode with Gentle-AI, plain OpenCode and the plain
-model the same five coding tasks, each scored by an independent browser check.
-In the latest run (December 1, 2026, Nio v0.1.297, 3 reps), every agent
-finished all 15. Nio was the fastest and the cheapest: 25.2 minutes and $1.97,
-against 40.3 minutes and $5.70 for Claude Code and 35.4 minutes and $8.79 for
-OpenCode + Gentle-AI. With every Nio role pinned to Claude Sonnet 4.6, the
-model the others ran on, Nio still cost the least (41% below Gentle-AI, 10%
-below Claude Code) but took the longest (51.1 minutes).
-[Full scoreboard, the apps each agent built, and method](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html) ([summary](benchmarks/README.md)).
+## No re-explaining.
 
-For the full picture, with the promo video, see [Why Nio](why-nio.md) (also as a
-web page: [why-nio.html](https://luisman.github.io/Nio/why-nio.html)).
+**Your project's memory stays with the project.** Decisions, unfinished work and verified results are saved with it. Tomorrow, "where did we leave off?" is answered from memory, with no model call and no cost.
 
-## Use Nio from ChatGPT, Claude and AI agents
+## No surprise changes.
 
-Connect any remote MCP client to `https://nioai.run/mcp` to use your Nio memory, and run `nio connect` on your computer to hand it project tasks. Setup for each client: [remote MCP guide](remote-mcp.md).
+**You decide what Nio may do.** Pick read-only, ask before every change, or full authority inside the project. Anything outside the project folder, and anything destructive, still asks you first.
 
-## Install Nio
+## No overpaying.
 
-Download the [latest release](https://github.com/luisMan/Nio/releases/latest).
-Current stable release: [Nio v0.1.240](https://github.com/luisMan/Nio/releases/tag/v0.1.240).
+**Hard steps go to strong models, easy steps to cheap ones.** You don't pay top-model prices for every small step. Bring your own keys and your requests run on your own account, with no markup.
 
-| Platform | Download |
-| --- | --- |
-| Windows x64 | [MSI installer](https://github.com/luisMan/Nio/releases/latest/download/nio-x86_64-pc-windows-msvc.msi) / [Portable ZIP](https://github.com/luisMan/Nio/releases/latest/download/nio-x86_64-pc-windows-msvc.zip) |
-| macOS Apple Silicon | [Archive](https://github.com/luisMan/Nio/releases/latest/download/nio-aarch64-apple-darwin.tar.xz) |
-| Linux x64 | [Archive](https://github.com/luisMan/Nio/releases/latest/download/nio-x86_64-unknown-linux-gnu.tar.xz) |
-| VS Code | [Extension v0.1.240](https://github.com/luisMan/Nio/releases/download/v0.1.240/nio-vscode-v0.1.240.vsix) |
+## The numbers
 
-SHA-256 checksum files are available alongside the native packages on the release
-page. The same v0.1.240 packages, each with its `.sha256` file, are also in this
-repository: [Windows/](Windows/), [MacOs/](MacOs/), [Linux/](Linux/), the
-installers [nio-installer.ps1](nio-installer.ps1) and [nio-installer.sh](nio-installer.sh),
-and the VS Code extension [nio-vscode-v0.1.240.vsix](nio-vscode-v0.1.240.vsix).
+We gave Nio, Claude Code and OpenCode with Gentle-AI the same five coding tasks, three times each. An independent browser check scored every result.
 
-macOS / Linux installer:
+| Agent | Finished | Cost, all 15 | Time, all 15 |
+| --- | ---: | ---: | ---: |
+| **Nio** | **15/15** | **$1.97** | **25.2 min** |
+| Claude Code (Sonnet 4.6) | 15/15 | $5.70 | 40.3 min |
+| OpenCode + Gentle-AI (Sonnet 4.6) | 15/15 | $8.79 | 35.4 min |
 
-```bash
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/luisMan/Nio/releases/latest/download/nio-installer.sh | sh
-```
+Run on December 1, 2026, with Nio v0.1.297. [Full scoreboard, the apps each agent built, and the method →](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html)
 
-Windows PowerShell installer:
+**Same model, lower bill.** With every Nio role on Sonnet 4.6, the model the others used, Nio still cost the least: $5.15, against $5.70 for Claude Code and $8.79 for OpenCode + Gentle-AI. It took longer (51.1 min) because it spends that time running your builds and tests, and finished all 15.
+
+## And more
+
+- **Use it from ChatGPT, Claude and other agents.** Connect any remote MCP client to `https://nioai.run/mcp`, then run `nio connect` to hand it project tasks. [Setup guide →](remote-mcp.md)
+- **Sees what it builds.** Nio checks web pages, desktop app screens and images, not just code.
+- **Handles big projects.** Tested on a million files and a single 4 GB file.
+- **Any language.** Talk to Nio in the language you work in.
+- **Teams.** The Team plan shares projects through a team workspace with email invites.
+
+## Install
+
+**Windows** (PowerShell)
 
 ```powershell
 irm https://github.com/luisMan/Nio/releases/latest/download/nio-installer.ps1 | iex
 ```
 
-On Apple Silicon macOS, install Homebrew OpenSSL 3 if Nio reports
-`libssl.3.dylib` is missing:
+**macOS and Linux**
 
-```bash
-brew install openssl@3
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/luisMan/Nio/releases/latest/download/nio-installer.sh | sh
 ```
 
-Verify installation:
+Or download a package from the [latest release](https://github.com/luisMan/Nio/releases/latest): Windows MSI or ZIP, macOS Apple Silicon, Linux x64, and the VS Code extension. Each package comes with a SHA-256 checksum.
 
-```powershell
-nio --version
-nio status
-```
+Then get started:
 
-## First-Time Setup
+1. Create an account at [nioai.run](https://nioai.run) and copy your API key. Skip this step if you're using your own provider keys.
+2. Run `nio setup` and paste the key when asked.
+3. Open a project folder and run `nio`.
 
-Run:
+The [user manual](MANUAL.md) covers commands, your own keys (BYOK), permissions and troubleshooting.
 
-```powershell
-nio setup
-```
+## What leaves your computer
 
-This prepares your local Nio configuration, runtime folder, permissions, and default settings.
+- **On a hosted plan**, your prompts and the project context Nio sends with them go through the Nio gateway at `nioai.run` to the model provider. Your usage is counted against your plan, and session checkpoints sync to your account so you can pick up work later.
+- **With your own keys (BYOK)**, requests go straight from your computer to your provider. Your keys stay on your machine.
+- **Project memory** is stored in the project, on your computer. Memory you use from ChatGPT or Claude through remote MCP is stored with your Nio account.
+- Nio asks before running anything that reaches outside the project folder.
 
-Recommended Windows runtime location:
+The [privacy policy](https://nioai.run/privacy) has the rest.
 
-```text
-%APPDATA%\Nio
-```
+## Support and community
 
-## Account Login
+- [User manual](MANUAL.md): commands, your own keys, permissions and troubleshooting.
+- [Remote MCP guide](remote-mcp.md) and [benchmarks](https://docs.nioai.run/benchmarks/2026-12-01-nio-vs-agents.html).
+- [Releases](https://github.com/luisMan/Nio/releases): what changed in each version.
+- [Issues](https://github.com/luisMan/Nio/issues): bugs and feature requests.
+- Email: support@nioai.run. Report security issues privately to this address, not in a public issue.
 
-If you are using hosted Nio, log in with the credentials or token provided by Nio:
+## License
 
-```powershell
-nio auth-login <user_id> <token>
-```
-
-If registration is available from your build:
-
-```powershell
-nio auth-register <email> <password> <display_name>
-```
-
-## Hosted Mode
-
-Hosted mode is the easiest way to use Nio.
-
-Use hosted mode if you are on:
-
-```text
-Free
-Pro
-Team
-```
-
-In hosted mode:
-
-- Nio authenticates through `nioai.run`.
-- AI requests go through the hosted gateway.
-- You do not need local OpenAI or Anthropic keys.
-- Usage limits are handled by your plan.
-
-## Client Profile Configuration
-
-Packaged Nio clients can use a client profile similar to `config/profiles/client.env`.
-
-For hosted users, the most important values are:
-
-```env
-LOG_LEVEL=info
-
-# Nio account key - obtain from https://nioai.run/account
-# Free, Pro, Team, and SSO users set this to route through the Nio gateway.
-# Leave empty only if using BYOK with local OPENAI_API_KEY or ANTHROPIC_API_KEY.
-NIO_API_KEY=
-
-NIO_GATEWAY_BASE_URL=https://nioai.run/v1
-NIO_DEFAULT_PERMISSION_MODE=permission_request
-NIO_SYNC_SESSION_ON_EXIT=true
-
-NIO_MEMORY_SHORT_TERM_BACKEND=in_memory
-NIO_MEMORY_MID_TERM_BACKEND=in_memory
-NIO_MEMORY_LONG_TERM_BACKEND=in_memory
-```
-
-Full public client profile example:
-
-```env
-LOG_LEVEL=info
-
-# Nio account key - obtain from https://nioai.run/account
-# Free, Pro, Team, and SSO users set this to route through the Nio gateway.
-# Leave empty only if using BYOK with local OPENAI_API_KEY or ANTHROPIC_API_KEY.
-NIO_API_KEY=
-
-NIO_ROUTING_CONFIG_PATH=data/runtime/model-routing.json
-NIO_ROUTING_STATE_BACKEND=file
-NIO_ROUTING_AUTO_RELOAD=false
-NIO_ROUTING_SIGNAL_REDIS_PUBSUB=false
-
-NIO_AUDIT_LOG_PATH=data/audit/audit-log.jsonl
-NIO_AUDIT_BACKEND=file
-
-NIO_DEFAULT_PERMISSION_MODE=permission_request
-NIO_SYNC_SESSION_ON_EXIT=true
-
-NIO_MEMORY_SHORT_TERM_BACKEND=in_memory
-NIO_MEMORY_MID_TERM_BACKEND=in_memory
-NIO_MEMORY_LONG_TERM_BACKEND=in_memory
-
-NIO_BUDGET_USER_REQUESTS_PER_MONTH=5000
-NIO_BUDGET_USER_TOKENS_PER_MONTH=2000000
-NIO_BUDGET_WORKSPACE_REQUESTS_PER_MONTH=5000
-NIO_BUDGET_WORKSPACE_TOKENS_PER_MONTH=2000000
-
-NIO_LOCAL_GPU_BASE_URL=
-NIO_LOCAL_GPU_MODEL=qwen2.5-32b-instruct
-
-NIO_GATEWAY_BASE_URL=https://nioai.run/v1
-NIO_ALLOW_CLIENT_USAGE_RESET_ON_SYNC=true
-```
-
-Most hosted users should only need `NIO_API_KEY` and `NIO_GATEWAY_BASE_URL`. The other defaults are included so advanced users can inspect or customize their local runtime behavior.
-
-## BYOK Mode
-
-BYOK means "bring your own key."
-
-Use BYOK if your plan allows you to keep provider keys on your own machine.
-
-Nio reads local keys from your Nio runtime folder:
-
-```text
-%NIO_HOME%\.env
-```
-
-OpenAI example:
-
-```env
-OPENAI_API_KEY=sk-...
-```
-
-Anthropic example:
-
-```env
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-Local model server example:
-
-```env
-NIO_LOCAL_GPU_BASE_URL=http://127.0.0.1:11434
-NIO_LOCAL_GPU_MODEL=qwen2.5-32b-instruct
-```
-
-After adding keys, verify providers:
-
-```powershell
-nio smoke-providers
-```
-
-## Start Nio
-
-Interactive CLI:
-
-```powershell
-nio
-```
-
-Terminal cockpit:
-
-```powershell
-nio tui
-```
-
-Run Nio from inside a project folder when you want project-aware help:
-
-```powershell
-cd path\to\your\project
-nio
-```
-
-## Good First Prompts
-
-Try:
-
-```text
-Read this project and explain how to run it locally.
-```
-
-```text
-Summarize the architecture of this codebase.
-```
-
-```text
-Find likely bugs or missing setup steps.
-```
-
-```text
-Create a task plan before editing any files.
-```
-
-```text
-Help me implement this change, but ask before modifying files.
-```
-
-## Common Commands
-
-Check runtime status:
-
-```powershell
-nio status
-```
-
-Run diagnostics:
-
-```powershell
-nio doctor
-```
-
-Show current task state:
-
-```powershell
-nio task
-```
-
-Show recommended next steps:
-
-```powershell
-nio next-steps
-```
-
-Show permissions, routing, provider, and trust status:
-
-```powershell
-nio trust
-```
-
-Open the full terminal interface:
-
-```powershell
-nio tui
-```
-
-Start the MCP server:
-
-```powershell
-nio mcp
-```
-
-## Working With Projects
-
-When you run Nio inside a project folder, it can help with:
-
-- Explaining files
-- Reviewing code
-- Creating task plans
-- Editing project files
-- Running commands
-- Starting development servers
-- Debugging errors
-- Resuming unfinished work
-
-Example:
-
-```text
-Inspect this project and tell me the safest next step.
-```
-
-Example:
-
-```text
-Implement the first item in task.md and ask before changing files.
-```
-
-## Permissions
-
-Nio is designed to keep users in control.
-
-Recommended public default:
-
-```text
-permission_request
-```
-
-This means Nio can reason, plan, and explain freely, but should ask before changing files or running sensitive actions.
-
-If Nio asks for permission, review the action before approving it.
-
-## Resume And Recovery
-
-Nio tracks active work so you can recover from interruptions.
-
-Show current activity:
-
-```powershell
-nio task
-```
-
-Inside interactive mode, use:
-
-```text
-/continue
-```
-
-to continue interrupted work.
-
-Use:
-
-```text
-/revise <new instruction>
-```
-
-to redirect the current task.
-
-Use:
-
-```text
-/stop
-```
-
-to cancel the current task.
-
-Use:
-
-```text
-/task
-```
-
-to view current task status.
-
-## Background Processes
-
-If Nio starts a server or background command, list active processes:
-
-```powershell
-nio processes
-```
-
-View logs:
-
-```powershell
-nio process logs <id|pid>
-```
-
-Stop a process:
-
-```powershell
-nio process stop <id|pid>
-```
-
-## Hosted Gateway Settings
-
-Hosted users normally do not need to edit these manually.
-
-If instructed by support, the hosted gateway URL is:
-
-```env
-NIO_GATEWAY_BASE_URL=https://nioai.run/v1
-```
-
-If token auth is required:
-
-```env
-NIO_AUTH_TOKEN=<your-token>
-```
-
-## Local Files Nio Uses
-
-Nio uses `NIO_HOME` as its runtime home.
-
-Important local files may include:
-
-```text
-%NIO_HOME%\.env
-%NIO_HOME%\data\runtime\providers.json
-%NIO_HOME%\data\runtime\billing.json
-%NIO_HOME%\data\runtime\auth-sessions.json
-```
-
-For most hosted users, you should not need to edit these manually.
-
-## Security Notes
-
-For public MVP users:
-
-- Keep `NIO_HOME` inside your user profile.
-- Do not commit `.env` files to git.
-- Do not share provider keys.
-- Do not store Nio config in a shared folder.
-- Use `permission_request` unless you fully trust the workspace.
-- Review file changes before approving them.
-- Hosted users do not need local provider keys.
-
-BYOK provider keys are stored locally in plain text today, so protect your machine account.
-
-## Troubleshooting
-
-If Nio is not working, run:
-
-```powershell
-nio status
-nio doctor
-```
-
-If Nio cannot reach a provider in BYOK mode:
-
-```powershell
-nio smoke-providers
-```
-
-If Nio seems stuck:
-
-```powershell
-nio task
-```
-
-Then use one of:
-
-```text
-/continue
-/revise <new instruction>
-/stop
-```
-
-If hosted login or gateway access fails, check:
-
-```text
-Your login token
-Your internet connection
-NIO_GATEWAY_BASE_URL
-```
-
-## Recommended First Demo
-
-1. Install Nio.
-2. Run:
-
-   ```powershell
-   nio setup
-   nio status
-   nio doctor
-   ```
-
-3. Open a project:
-
-   ```powershell
-   cd path\to\project
-   nio
-   ```
-
-4. Ask:
-
-   ```text
-   Read this project and explain how to run it locally.
-   ```
-
-5. Ask:
-
-   ```text
-   Create a safe task plan for improving this project.
-   ```
-
-6. Ask:
-
-   ```text
-   Implement the first task, but ask before changing files.
-   ```
-
-7. Check task state:
-
-   ```powershell
-   nio task
-   ```
-
-8. Check trust state:
-
-   ```powershell
-   nio trust
-   ```
-
-This demonstrates Nio's core value: project awareness, memory, permissioned execution, and resumable work.
+Nio is proprietary software. You may download and use the released packages under the terms in [LICENSE](LICENSE). The source code is not public.
