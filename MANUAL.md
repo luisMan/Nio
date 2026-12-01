@@ -45,10 +45,7 @@ Download the [latest release](https://github.com/luisMan/Nio/releases/latest).
 | VS Code | [Extension (`.vsix` on the latest release)](https://github.com/luisMan/Nio/releases/latest) |
 
 SHA-256 checksum files are available alongside the native packages on the release
-page. The same v0.1.240 packages, each with its `.sha256` file, are also in this
-repository: [Windows/](Windows/), [MacOs/](MacOs/), [Linux/](Linux/), the
-installers [nio-installer.ps1](nio-installer.ps1) and [nio-installer.sh](nio-installer.sh),
-and the VS Code extension [nio-vscode-v0.1.240.vsix](nio-vscode-v0.1.240.vsix).
+page.
 
 macOS / Linux installer:
 
